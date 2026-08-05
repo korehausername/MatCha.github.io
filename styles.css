@@ -1418,6 +1418,75 @@ body {
 }
 
 /* =============================================
+   区域九：社交 Social
+   ============================================= */
+.social-section {
+  grid-column: 1 / 13;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--white);
+  min-height: 140px;
+  border-bottom: var(--border-thick) solid var(--black);
+}
+
+.social-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--green);
+  flex-shrink: 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.social-links {
+  flex: 1;
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.social-link-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: var(--border-thick) solid var(--black);
+  text-decoration: none;
+  color: var(--black);
+  transition: all 0.2s;
+  min-width: 180px;
+}
+
+.social-link-item:hover {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.social-link-icon {
+  font-size: 1.2rem;
+}
+
+.social-link-label {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.social-link-desc {
+  font-size: 0.7rem;
+  color: var(--gray-mid);
+  letter-spacing: 0.03em;
+}
+
+.social-link-item:hover .social-link-desc {
+  color: rgba(255,255,255,0.7);
+}
+
+/* =============================================
    区域九：文章 Passage
    ============================================= */
 .passage-section {
