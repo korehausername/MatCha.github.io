@@ -66,6 +66,44 @@ body {
   background-size: 48px 48px;
 }
 
+/* === 目录导航栏 === */
+.toc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--white);
+  border-bottom: var(--border-thin) solid var(--black);
+}
+
+.toc-item {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+  text-decoration: none;
+  padding: 4px 12px;
+  transition: all 0.2s;
+  border-bottom: 2px solid transparent;
+}
+
+.toc-item:hover,
+.toc-item.active {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+.toc-sep {
+  color: var(--gray-light);
+  font-size: 0.75rem;
+  user-select: none;
+}
+
 /* === 顶栏 === */
 .header-bar {
   position: relative;
@@ -1316,6 +1354,123 @@ body {
 }
 
 /* =============================================
+   区域十：广告 AD
+   ============================================= */
+.ad-section {
+  grid-column: 1 / 13;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background: #fafafa;
+}
+
+.ad-hero {
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+  border: var(--border-thick) solid var(--green);
+  background: var(--white);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.ad-hero-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green);
+  color: var(--white);
+  padding: 3px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+}
+
+.ad-hero-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--black);
+  margin-bottom: var(--spacing-sm);
+}
+
+.ad-hero-qun {
+  font-size: 1.1rem;
+  color: var(--gray-dark);
+}
+
+.ad-hero-qun strong {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  color: var(--green);
+  letter-spacing: 0.08em;
+}
+
+.ad-maps,
+.ad-gallery {
+  margin-bottom: var(--spacing-lg);
+}
+
+.ad-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--green);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-xs);
+  border-bottom: var(--border-thin) solid var(--black);
+}
+
+.ad-image-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.ad-figure {
+  margin: 0;
+  border: var(--border-thin) solid var(--black);
+  background: var(--white);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.ad-figure:hover {
+  border-color: var(--green);
+}
+
+.ad-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.ad-figure figcaption {
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: var(--gray-dark);
+  text-align: center;
+  border-top: var(--border-thin) solid var(--black);
+}
+
+@media (max-width: 768px) {
+  .ad-image-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ad-hero-title {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ad-image-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =============================================
    区域八：导航 Nav
    ============================================= */
 .nav-section {
@@ -1848,6 +2003,232 @@ body {
 
 .article-modal-body strong {
   color: var(--black);
+}
+
+/* =============================================
+   200天倒计时覆盖层
+   ============================================= */
+.countdown-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 25%, #f3e5f5 50%, #e8eaf6 75%, #fce4ec 100%);
+  background-size: 400% 400%;
+  animation: cdBgShift 12s ease infinite;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.countdown-overlay.countdown-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes cdBgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.countdown-bg-hearts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.12;
+}
+
+.countdown-bg-hearts::before,
+.countdown-bg-hearts::after {
+  content: '💕 💗 💖 💝 💓 💕 💗 💖 💝 💓 💕 💗 💖 💝 💓 💕 💗 💖';
+  position: absolute;
+  font-size: 2rem;
+  line-height: 1.8;
+  white-space: nowrap;
+  animation: heartsFloat 20s linear infinite;
+}
+
+.countdown-bg-hearts::after {
+  top: 40%;
+  animation-duration: 25s;
+  animation-delay: -8s;
+}
+
+@keyframes heartsFloat {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.countdown-container {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(74, 124, 89, 0.3);
+  border-radius: 4px;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 0 40px rgba(244, 143, 177, 0.15);
+}
+
+/* 倒计时锁屏 */
+.countdown-lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.countdown-lock-icon {
+  font-size: 3.5rem;
+}
+
+.countdown-lock-title {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.4em;
+  color: var(--gray-mid);
+  text-transform: uppercase;
+}
+
+.countdown-lock-sub {
+  font-size: 1.15rem;
+  color: var(--gray-dark);
+  letter-spacing: 0.04em;
+  font-style: italic;
+}
+
+.countdown-timer {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.countdown-num {
+  font-family: var(--font-mono);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1;
+  min-width: 72px;
+  background: rgba(74, 124, 89, 0.06);
+  padding: 8px 4px;
+  border: 1px solid rgba(74, 124, 89, 0.2);
+}
+
+.countdown-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--gray-mid);
+  text-transform: uppercase;
+}
+
+.countdown-hint {
+  font-size: 0.75rem;
+  color: var(--gray-mid);
+  letter-spacing: 0.06em;
+}
+
+/* 倒计时到期揭示 */
+.countdown-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.countdown-reveal-icon {
+  font-size: 3rem;
+}
+
+.countdown-reveal-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--black);
+}
+
+.countdown-reveal-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--gray-mid);
+}
+
+.countdown-reveal-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #e91e63, transparent);
+  margin: var(--spacing-xs) 0;
+}
+
+.countdown-reveal-body {
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--gray-dark);
+  text-align: left;
+  max-width: 480px;
+}
+
+.countdown-reveal-body p {
+  margin-bottom: var(--spacing-sm);
+}
+
+.countdown-close-btn {
+  display: inline-block;
+  margin-top: var(--spacing-sm);
+  padding: 12px 40px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  border: var(--border-thick) solid var(--green);
+  background: var(--green);
+  color: var(--white);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.countdown-close-btn:hover {
+  background: var(--white);
+  color: var(--green);
+}
+
+@media (max-width: 480px) {
+  .countdown-container {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .countdown-num {
+    font-size: 2rem;
+    min-width: 52px;
+  }
+
+  .countdown-timer {
+    gap: var(--spacing-sm);
+  }
+
+  .countdown-reveal-title {
+    font-size: 1.5rem;
+  }
 }
 
 /* =============================================
