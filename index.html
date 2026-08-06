@@ -8,6 +8,41 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- ===== 200天倒计时覆盖层 ===== -->
+  <div class="countdown-overlay" id="countdown-overlay">
+    <div class="countdown-bg-hearts"></div>
+    <div class="countdown-container">
+      <div class="countdown-lock" id="countdown-lock">
+        <span class="countdown-lock-icon">🔒</span>
+        <p class="countdown-lock-title">预祝页面</p>
+        <p class="countdown-lock-sub">一份特别的惊喜正在路上……</p>
+        <div class="countdown-timer" id="countdown-timer">
+          <div class="countdown-unit"><span class="countdown-num" id="cd-days">--</span><span class="countdown-label">天</span></div>
+          <div class="countdown-unit"><span class="countdown-num" id="cd-hours">--</span><span class="countdown-label">时</span></div>
+          <div class="countdown-unit"><span class="countdown-num" id="cd-mins">--</span><span class="countdown-label">分</span></div>
+          <div class="countdown-unit"><span class="countdown-num" id="cd-secs">--</span><span class="countdown-label">秒</span></div>
+        </div>
+        <p class="countdown-hint">倒计时结束后揭晓 ✨</p>
+        <button class="countdown-close-btn countdown-skip-btn" id="countdown-skip-btn">先看看主页 →</button>
+      </div>
+      <div class="countdown-reveal" id="countdown-reveal" style="display:none;">
+        <span class="countdown-reveal-icon">💌</span>
+        <h2 class="countdown-reveal-title">致琳琳</h2>
+        <p class="countdown-reveal-date">2026.1.27 — 2026.8.15 · 200 天</p>
+        <div class="countdown-reveal-divider"></div>
+        <div class="countdown-reveal-body" id="countdown-message">
+          <!-- 临时占位：第二百天要说的话 -->
+          <p>这是第二百天我要说的话——临时占位</p>
+          <p>亲爱的琳琳，和你在一起的每一天都是我最珍贵的礼物。感谢你出现在我的生命里，成为我最美的意外。</p>
+          <p>200天，说长不长，说短不短，但每一分每一秒都因为有你而变得不再平凡。</p>
+          <p>未来还有很长的路，我希望一直牵着你的手，陪你走下去。</p>
+          <p style="text-align:right; margin-top:1.5rem;">—— 你的 MatCha</p>
+        </div>
+        <button class="countdown-close-btn" id="countdown-close-btn">❤ 我知道了</button>
+      </div>
+    </div>
+  </div>
+
   <div class="grid-overlay"></div>
 
   <header class="header-bar">
@@ -21,13 +56,23 @@
     </div>
   </header>
 
+  <nav class="toc-bar">
+    <a href="#hero" class="toc-item active">介绍</a>
+    <span class="toc-sep">/</span>
+    <a href="#passage" class="toc-item">文章</a>
+    <span class="toc-sep">/</span>
+    <a href="#ad" class="toc-item">广告</a>
+    <span class="toc-sep">/</span>
+    <a href="#nav" class="toc-item">导航</a>
+  </nav>
+
   <main class="main-grid">
 
     <!-- ===== 区域一：Hero ===== -->
     <section class="section hero-section" id="hero">
       <div class="hero-left-col">
         <div class="hero-image-container">
-          <img src="myicon.jpg" alt="牛奶哥头像" class="hero-avatar">
+          <img src="myicon.jpg" alt="林正澔头像" class="hero-avatar">
         </div>
         <div class="hero-sleepy">
           <img src="sleepy.jpg" alt="好想睡觉" class="sleepy-img">
@@ -37,10 +82,10 @@
       <div class="hero-text">
         <h1 class="name-cn">牛奶哥</h1>
         <div class="divider-line"></div>
-        <p class="birth-info">2009.10.19 <span class="accent">·</span> 福州土著</p>
+        <p class="birth-info">2009 <span class="accent">·</span> 福州土著</p>
         <p class="school-info">福州高级中学 <span class="bold">高二七班</span></p>
         <div class="hero-tags">
-          <span>写作者</span><span>弹乐器</span><span>Minecraft 玩家</span><span>抹茶爱好者</span><span>旅行者</span>
+          <span>写作者</span><span>吉他手</span><span>Minecraft 玩家</span><span>抹茶爱好者</span><span>旅行者</span>
         </div>
         <div class="hero-bio">
           <div class="bio-row"><span class="bio-label">MatCha</span><span class="bio-sep">—</span><span class="bio-desc">MC 玩家 · 瑞士卷爱好者 · 木茶</span></div>
@@ -76,7 +121,7 @@
         <div class="alias-item"><span class="alias-name">Koisarete</span></div>
         <div class="alias-item alias-highlight"><span class="alias-name">RoubeiMilk</span></div>
         <div class="alias-item alias-explain"><p><strong>肉贝</strong> — 朋友三岁亲妹的误称<br>将错就错，成了独特的昵称</p></div>
-        <div class="alias-item alias-explain"><p><strong>牛奶</strong> — 小学立体图形课堂<br>牛奶盒子固定供应方</p></div>
+        <div class="alias-item alias-explain"><p><strong>牛奶</strong> — 小学长方体课堂的<br>牛奶盒子固定供应方</p></div>
         <div class="alias-item alias-variants"><span>牛奶哥</span><span>牛奶姐</span><span>奶牛哥</span><span>奶牛姐</span></div>
       </div>
       <div class="section-rosette"><span>ALIAS</span></div>
@@ -88,7 +133,7 @@
         <div class="pers-left">
           <div class="pers-tag">PERSONALITY</div>
           <div class="pers-traits">
-            <span class="trait-badge">缺乏恒心</span><span class="trait-badge">胜负欲旺盛</span><span class="trait-badge">马马虎虎</span><span class="trait-badge dark">温柔细腻</span>
+            <span class="trait-badge">三分热度</span><span class="trait-badge">胜负欲旺盛</span><span class="trait-badge">马马虎虎</span><span class="trait-badge dark">温柔细腻</span>
           </div>
         </div>
         <div class="pers-right"><p class="pers-quote">"尽管自认为做事马马虎虎还不关心后果，<br>但还是有时候被贴上了温柔细腻的标签，<br><span class="accent-text">不是很明白。</span>"</p></div>
@@ -183,10 +228,75 @@
       </div>
     </section>
 
-    <!-- ===== 区域十：导航（施工中） ===== -->
+    <!-- ===== 区域十：广告（MC 交流群） ===== -->
+    <section class="section ad-section" id="ad">
+      <div class="passage-header">
+        <h2 class="passage-title" style="font-size: 3.5rem;">广</h2>
+        <div class="passage-title-line"></div>
+      </div>
+      <div class="ad-hero">
+        <div class="ad-hero-badge">📢 AD</div>
+        <h3 class="ad-hero-title">加入福州高级中学MC交流群喵！</h3>
+        <p class="ad-hero-qun">群号：<strong>692629678</strong></p>
+      </div>
+      <div class="ad-maps">
+        <h4 class="ad-subtitle">🗺️ 地图</h4>
+        <div class="ad-image-grid">
+          <figure class="ad-figure">
+            <img src="map1.jpg" alt="主城" class="ad-img">
+            <figcaption>主城</figcaption>
+          </figure>
+          <figure class="ad-figure">
+            <img src="map2.jpg" alt="胃袋城" class="ad-img">
+            <figcaption>胃袋城</figcaption>
+          </figure>
+          <figure class="ad-figure">
+            <img src="map3.jpg" alt="我不知道" class="ad-img">
+            <figcaption>我不知道</figcaption>
+          </figure>
+          <figure class="ad-figure">
+            <img src="map4.jpg" alt="樱落千念" class="ad-img">
+            <figcaption>樱落千念</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="ad-gallery">
+        <h4 class="ad-subtitle">🖼️ 宣传图</h4>
+        <div class="ad-image-grid">
+          <figure class="ad-figure">
+            <img src="mcad0.jpg" alt="我不知道战舰" class="ad-img">
+            <figcaption>我不知道战舰</figcaption>
+          </figure>
+          <figure class="ad-figure">
+            <img src="mcad1.jpg" alt="樱花林" class="ad-img">
+            <figcaption>樱花林</figcaption>
+          </figure>
+          <figure class="ad-figure">
+            <img src="mcad2.jpg" alt="一张雪峰" class="ad-img">
+            <figcaption>一张雪峰</figcaption>
+          </figure>
+          <figure class="ad-figure">
+            <img src="mcad3.jpg" alt="太空战舰" class="ad-img">
+            <figcaption>太空战舰</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 区域十一：导航（施工中） ===== -->
     <section class="section nav-section" id="nav">
       <div class="nav-tag">LINKS</div>
       <div class="nav-links" id="nav-links">
+        <a href="https://zxycx330.github.io/wc/" target="_blank" rel="noopener" class="nav-link-item">
+          <span class="nav-link-icon">🔗</span>
+          <span class="nav-link-label">缘点o导航</span>
+          <span class="nav-link-desc">zxycx330.github.io/wc/</span>
+        </a>
+        <a href="https://zxycx330.github.io/realheartword/" target="_blank" rel="noopener" class="nav-link-item">
+          <span class="nav-link-icon">🎲</span>
+          <span class="nav-link-label">真心话大冒险抽题</span>
+          <span class="nav-link-desc">zxycx330.github.io/realheartword/</span>
+        </a>
         <div class="nav-construction">
           <span class="nav-construction-icon">🚧</span>
           <span class="nav-construction-text">正在施工中<br><small>Coming Soon</small></span>
@@ -435,10 +545,8 @@
 var articles = [
   {id:1, title:"止战之殇", category:"原创", author:"", date:"2026-08-04", time:"16:08", sortDate:"2026-08-04", excerpt:"帝国·圣洛基市的枪声打破了下午茶的宁静。我作为前线报道员，踏上了前往加瑟的征途……"},
   {id:2, title:"后战争时代·第一章", category:"原创", author:"", date:"时间不可考", time:"", sortDate:"2024-01-01", excerpt:"2077年，地联集团发布了一款名为「联梦」的VR眼镜，全球为之疯狂。康淘公司太子林予衡踏入了这场游戏……"},
-  {id:3, title:"hzl之所以讨人厌", category:"原创", author:"", date:"2024-10-16", time:"22:51", sortDate:"2024-10-16", excerpt:"hzl之所以讨人厌，那么点可太多了。我认为是他给自己立了个（控分）学霸人设，实际上根本没实力……"},
   {id:4, title:"定语从句：whose与whom的用法笔记", category:"原创", author:"", date:"2025-01-16", time:"00:26", sortDate:"2025-01-16", excerpt:"NCE2教了定语从句，但几乎完全没提到过whose和whom主导的定语从句。我运用AI工具查了一些相关信息……"},
   {id:5, title:"论损友与益友", category:"原创", author:"", date:"2025-04-12", time:"21:17", sortDate:"2025-04-12", excerpt:"回家途中无事可做，念此前在语文卷子上看到一篇议论文，对其观点略有不满……"},
-  {id:6, title:"匀速率圆周运动浅析", category:"原创", author:"", date:"2025-07-11", time:"23:28", sortDate:"2025-07-11", excerpt:"在先前的讨论中，我不严谨的告诉了Li_cat关于匀速率圆周运动。但是我觉得不太完美，那么我尽可能的试一下……"},
   {id:7, title:"关于泛情问题的讨论", category:"原创", author:"", date:"2025-07-18", time:"02:51", sortDate:"2025-07-18", excerpt:"泛情是一种决策，这是无意识的，决策的回报是更多生子机会，决策代价是更低的信任……"},
   {id:8, title:"一个时代的缩影——我的背景", category:"原创", author:"", date:"2026-02-10", time:"22:57", sortDate:"2026-02-10", excerpt:"我是一个混合了很多地方文化的人。1949年，随着红旗插遍长江以南，我的曾祖父去了宝岛……"},
   {id:9, title:"furry的污名化与朋友圈风波", category:"原创", author:"", date:"2026-05-10", time:"19:24", sortDate:"2026-05-10", excerpt:"在今天下午两点我发了一条朋友圈，内容是在分享一个B站视频的同时评论……"},
@@ -474,7 +582,7 @@ function renderPassages() {
   var featEl = document.getElementById('passage-featured');
   if (filtered.length > 0) {
     var feat = filtered[0];
-    var featHTML = '<a href="passage.html?p=' + feat.id + '" class="featured-card" data-id="' + feat.id + '">';
+    var featHTML = '<a href="../passage/article_' + feat.id + '.html" class="featured-card" data-id="' + feat.id + '">';
     featHTML += '<div class="featured-tag">最新文章</div>';
     featHTML += '<h3 class="featured-title">' + feat.title + '</h3>';
     featHTML += '<div class="featured-meta">';
@@ -495,7 +603,7 @@ function renderPassages() {
   var listHTML = '';
   for (var i = 1; i < filtered.length; i++) {
     var a = filtered[i];
-    listHTML += '<a href="passage.html?p=' + a.id + '" class="passage-item" data-id="' + a.id + '">';
+    listHTML += '<a href="../passage/article_' + a.id + '.html" class="passage-item" data-id="' + a.id + '">';
     listHTML += '<div class="passage-item-header">';
     listHTML += '<span class="passage-item-cat cat-' + (a.category === '优秀二创' ? 'derivative' : 'original') + '">' + a.category + '</span>';
     listHTML += '<span class="passage-item-date">' + a.date + '</span>';
@@ -512,14 +620,7 @@ function renderPassages() {
 }
 
 function bindArticleClicks() {
-  var clickables = document.querySelectorAll('.featured-card, .passage-item');
-  clickables.forEach(function(el) {
-    el.addEventListener('click', function(e) {
-      var id = parseInt(this.getAttribute('data-id'));
-      openArticle(id);
-      e.preventDefault();
-    });
-  });
+  // 文章现在是独立页面链接，不需要阻止默认行为
 }
 
 function openArticle(id) {
@@ -592,6 +693,83 @@ if (pid) {
 } else {
   renderPassages();
 }
+  </script>
+
+  <!-- ========== 200天倒计时逻辑 ========== -->
+  <script>
+  (function() {
+    var TARGET_DATE = new Date('2026-08-15T00:00:00+08:00'); // UTC+8 第200天
+    var lockEl = document.getElementById('countdown-lock');
+    var revealEl = document.getElementById('countdown-reveal');
+    var overlay = document.getElementById('countdown-overlay');
+    var closeBtn = document.getElementById('countdown-close-btn');
+    var checked = false;
+
+    function updateTimer(diff) {
+      if (diff <= 0) {
+        // 时间到！切换到揭示内容
+        if (lockEl) lockEl.style.display = 'none';
+        if (revealEl) revealEl.style.display = 'block';
+        return;
+      }
+      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      var secs = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('cd-days').textContent = days;
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    function checkTime() {
+      var now = new Date();
+      var diff = TARGET_DATE.getTime() - now.getTime();
+      updateTimer(diff);
+    }
+
+    // 从 API 获取 UTC+8 时间校准
+    fetch('https://api.freecodecamp.org/api/time/now?timezone=Asia/Shanghai')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var serverNow = new Date(data.currentTime);
+        var localNow = new Date();
+        var offset = serverNow.getTime() - localNow.getTime(); // 服务器与本地的时间差
+        checked = true;
+
+        function tick() {
+          var now = new Date(Date.now() + offset);
+          var diff = TARGET_DATE.getTime() - now.getTime();
+          updateTimer(diff);
+        }
+        tick();
+        setInterval(tick, 1000);
+      })
+      .catch(function() {
+        // 降级：使用本地时间
+        checked = true;
+        checkTime();
+        setInterval(checkTime, 1000);
+      });
+
+    // 关闭/跳过按钮
+    function hideOverlay() {
+      overlay.classList.add('countdown-hidden');
+      document.body.style.overflow = '';
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', hideOverlay);
+    }
+
+    var skipBtn = document.getElementById('countdown-skip-btn');
+    if (skipBtn) {
+      skipBtn.addEventListener('click', hideOverlay);
+    }
+
+    // 倒计时覆盖层显示，但不阻止主页滚动（保留主页可见）
+    // 用户可点击按钮关闭覆盖层查看主页
+  })();
   </script>
 </body>
 </html>
