@@ -582,7 +582,7 @@ function renderPassages() {
   var featEl = document.getElementById('passage-featured');
   if (filtered.length > 0) {
     var feat = filtered[0];
-    var featHTML = '<a href="../passage/article_' + feat.id + '.html" class="featured-card" data-id="' + feat.id + '">';
+    var featHTML = '<a href="article_' + feat.id + '.html" class="featured-card" data-id="' + feat.id + '">';
     featHTML += '<div class="featured-tag">最新文章</div>';
     featHTML += '<h3 class="featured-title">' + feat.title + '</h3>';
     featHTML += '<div class="featured-meta">';
@@ -603,7 +603,7 @@ function renderPassages() {
   var listHTML = '';
   for (var i = 1; i < filtered.length; i++) {
     var a = filtered[i];
-    listHTML += '<a href="../passage/article_' + a.id + '.html" class="passage-item" data-id="' + a.id + '">';
+    listHTML += '<a href="article_' + a.id + '.html" class="passage-item" data-id="' + a.id + '">';
     listHTML += '<div class="passage-item-header">';
     listHTML += '<span class="passage-item-cat cat-' + (a.category === '优秀二创' ? 'derivative' : 'original') + '">' + a.category + '</span>';
     listHTML += '<span class="passage-item-date">' + a.date + '</span>';
